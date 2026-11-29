@@ -9,7 +9,7 @@ export default function EstadoConexion({ porEnviar = 0 }) {
   if (!enLinea) {
     return (
       <Insignia tono="alerta">
-        {porEnviar > 0 ? `Sin conexión · ${ventas} guardadas en el equipo` : 'Sin conexión'}
+        {porEnviar > 0 ? `Sin conexión · ${ventas} ${porEnviar === 1 ? 'guardada' : 'guardadas'} en el equipo` : 'Sin conexión'}
       </Insignia>
     )
   }
