@@ -95,6 +95,18 @@ export const IconoCheck = (p) => (
   </Icono>
 )
 
+export const IconoCerrar = (p) => (
+  <Icono {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Icono>
+)
+
+export const IconoDescargar = (p) => (
+  <Icono {...p}>
+    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+  </Icono>
+)
+
 export const IconoCarrito = (p) => (
   <Icono {...p}>
     <circle cx="9" cy="20" r="1.5" />

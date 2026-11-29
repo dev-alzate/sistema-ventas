@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import BarraSuperior from '../../components/BarraSuperior'
 import EstadoConexion from '../../components/EstadoConexion'
 import Reloj from '../../components/Reloj'
 import Carrito from '../../components/pos/Carrito'
-import CobroRealizado from '../../components/pos/CobroRealizado'
+import VistaRecibo from '../../components/pos/VistaRecibo'
 import Productos from '../../components/pos/Productos'
 import { useAuth } from '../../hooks/useAuth'
 import { useCarrito } from '../../hooks/useCarrito'
@@ -26,6 +26,9 @@ export default function PuntoDeVenta() {
     carrito.vaciar()
     setEfectivo(0)
   }
+
+  // useCallback: la vista del recibo escucha la tecla Escape con esta función
+  const cerrarRecibo = useCallback(() => setVentaCobrada(null), [])
 
   async function cobrar() {
     setErrorGuardar('')
@@ -78,7 +81,7 @@ export default function PuntoDeVenta() {
         />
       </main>
 
-      {ventaCobrada && <CobroRealizado venta={ventaCobrada} alCerrar={() => setVentaCobrada(null)} />}
+      {ventaCobrada && <VistaRecibo venta={ventaCobrada} alCerrar={cerrarRecibo} />}
     </div>
   )
 }

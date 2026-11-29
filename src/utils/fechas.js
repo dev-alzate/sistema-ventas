@@ -22,6 +22,27 @@ export function formatearFechaCorta(fecha) {
   }).format(fecha)
 }
 
+// Recibo: "24/11/2026"
+export function formatearFechaNumerica(fecha) {
+  return new Intl.DateTimeFormat('es-CO', {
+    timeZone: ZONA,
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(fecha)
+}
+
+// Recibo: "21:32:08"
+export function formatearHora24(fecha) {
+  return new Intl.DateTimeFormat('es-CO', {
+    timeZone: ZONA,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).format(fecha)
+}
+
 // "9:31:08 p. m."
 export function formatearHora(fecha) {
   return new Intl.DateTimeFormat('es-CO', {

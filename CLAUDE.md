@@ -86,7 +86,11 @@ Pantallas: Login · Punto de venta (productos 65% / carrito 35%, indicador de co
    - [x] Pantalla según `docs/diseno/2-punto-de-venta.html`: buscador, cuadrícula, carrito, efectivo, cambio/falta, botones rápidos, reloj y estado de conexión
    - [x] `crearVenta()` arma la venta con UUID y las columnas de la base; la confirmación del cobro es provisional (se reemplaza por el recibo en el paso 5)
    - [x] `05_productos_prueba.sql` ejecutado y probado con los locales
-5. [ ] Recibo PDF
+5. [x] Recibo PDF
+   - [x] `utils/recibo.js`: `datosRecibo()` (lo usan la vista y el PDF) y `descargarReciboPDF()` con jsPDF (Courier, 80 mm, alto según el contenido; jsPDF se carga solo al descargar)
+   - [x] `VistaRecibo` reemplaza la confirmación provisional: vista previa según `docs/diseno/3-recibo.html`, "Descargar PDF" y "Nueva venta" (Enter o Escape)
+   - [x] Probado con local1
+   - Para el paso 10: el bundle principal pesa ~600 KB (Supabase, Dexie, React); evaluar dividirlo por rutas
 6. [x] Guardado sin internet y sincronización (se hace antes que el 5 para que el recibo tenga n.º de venta)
    - [x] Dexie (`lib/db.js`): ventas con sus items, copia de productos y contador de n.º de venta por local
    - [x] Al cobrar: `guardarVenta()` asigna el n.º y guarda como `pendiente`; luego intenta enviar
@@ -94,6 +98,7 @@ Pantallas: Login · Punto de venta (productos 65% / carrito 35%, indicador de co
    - [x] `ajustarContador()` sube el contador al último n.º de Supabase (equipo nuevo o datos borrados)
    - [x] Indicador "Sin conexión · N ventas guardadas" y aviso al cerrar sesión con ventas sin enviar
    - [x] Probado con local1: las ventas llegan a Supabase
+   - [ ] Confirmar con un usuario real: venta hecha sin internet que se envía sola al volver la conexión
 7. [ ] Cierre de caja
 8. [ ] Panel del admin: ventas, cuadre, exportar y borrar
 9. [ ] Gestión de productos e importación de Excel
