@@ -98,8 +98,14 @@ Pantallas: Login · Punto de venta (productos 65% / carrito 35%, indicador de co
    - [x] `ajustarContador()` sube el contador al último n.º de Supabase (equipo nuevo o datos borrados)
    - [x] Indicador "Sin conexión · N ventas guardadas" y aviso al cerrar sesión con ventas sin enviar
    - [x] Probado con local1: las ventas llegan a Supabase
-   - [ ] Confirmar con un usuario real: venta hecha sin internet que se envía sola al volver la conexión
-7. [ ] Cierre de caja
+   - [x] Venta sin internet probada por el usuario junto con el cierre de caja
+7. [x] Cierre de caja
+   - [x] `lib/cierres.js` y tabla `cierres` en Dexie (versión 2): un cierre por local y día, estados pendiente/enviado/fallido
+   - [x] Con la caja cerrada no se puede vender ese día (`guardarVenta()` lanza `DiaCerradoError`). Si el admin borra el cierre en Supabase, el local se reabre
+   - [x] Los cierres se envían después de las ventas y el resumen se recalcula con Supabase (por si otro equipo del local vendió). Una venta rechazada no bloquea el cierre
+   - [x] Días anteriores sin cerrar: cierre automático al abrir, cada minuto y antes de cobrar (cubre la medianoche). Las ventas enviadas no se borran del equipo hasta que su día tenga cierre
+   - [x] Pantalla `/local/cierre` según `docs/diseno/4-cierre-de-caja.html`; no permite cerrar un día sin ventas
+   - [x] Probado por el usuario con local1
 8. [ ] Panel del admin: ventas, cuadre, exportar y borrar
 9. [ ] Gestión de productos e importación de Excel
 10. [ ] PWA instalable, impresora térmica y publicación en Vercel
