@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import BarraSuperior from '../../components/BarraSuperior'
 import EstadoConexion from '../../components/EstadoConexion'
 import Reloj from '../../components/Reloj'
@@ -21,6 +21,7 @@ export default function PuntoDeVenta() {
   const [efectivo, setEfectivo] = useState(0)
   const [ventaCobrada, setVentaCobrada] = useState(null)
   const [errorGuardar, setErrorGuardar] = useState('')
+  const guardando = useRef(false) // evita registrar dos veces la misma venta con doble Enter o clic
 
   function vaciar() {
     carrito.vaciar()
@@ -31,6 +32,8 @@ export default function PuntoDeVenta() {
   const cerrarRecibo = useCallback(() => setVentaCobrada(null), [])
 
   async function cobrar() {
+    if (guardando.current) return
+    guardando.current = true
     setErrorGuardar('')
     try {
       // 1. Se guarda en el equipo (funciona sin internet) y recibe su número
@@ -44,6 +47,8 @@ export default function PuntoDeVenta() {
     } catch (e) {
       console.error('No se pudo guardar la venta:', e)
       setErrorGuardar('No se pudo guardar la venta en este equipo. No se cobró; intenta de nuevo.')
+    } finally {
+      guardando.current = false
     }
   }
 
