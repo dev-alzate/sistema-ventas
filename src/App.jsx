@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import ProveedorAuth from './components/ProveedorAuth'
 import { RutaProtegida, SoloSinSesion } from './components/Rutas'
 import Login from './pages/Login'
+import CierreCaja from './pages/local/CierreCaja'
 import PuntoDeVenta from './pages/local/PuntoDeVenta'
 import PanelAdmin from './pages/admin/PanelAdmin'
 
@@ -18,6 +19,10 @@ export default function App() {
           <Route
             path="/local"
             element={<RutaProtegida roles={['local1', 'local2']}><PuntoDeVenta /></RutaProtegida>}
+          />
+          <Route
+            path="/local/cierre"
+            element={<RutaProtegida roles={['local1', 'local2']}><CierreCaja /></RutaProtegida>}
           />
           <Route
             path="/admin"
