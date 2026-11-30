@@ -1,18 +1,19 @@
 import { useEnLinea } from '../hooks/useEnLinea'
+import { textoPorEnviar } from '../utils/formato'
 import Insignia from './Insignia'
 
-// Estado de la conexión y de las ventas que faltan por enviar a Supabase.
-export default function EstadoConexion({ porEnviar = 0 }) {
+// Estado de la conexión y de lo que falta por enviar a Supabase.
+export default function EstadoConexion({ porEnviar }) {
   const enLinea = useEnLinea()
-  const ventas = `${porEnviar} ${porEnviar === 1 ? 'venta' : 'ventas'}`
+  const pendiente = porEnviar ? textoPorEnviar(porEnviar) : ''
 
   if (!enLinea) {
     return (
       <Insignia tono="alerta">
-        {porEnviar > 0 ? `Sin conexión · ${ventas} ${porEnviar === 1 ? 'guardada' : 'guardadas'} en el equipo` : 'Sin conexión'}
+        {pendiente ? `Sin conexión · ${pendiente} por enviar` : 'Sin conexión'}
       </Insignia>
     )
   }
-  if (porEnviar > 0) return <Insignia tono="info">En línea · enviando {ventas}</Insignia>
+  if (pendiente) return <Insignia tono="info">En línea · {pendiente} por enviar</Insignia>
   return <Insignia tono="exito">En línea</Insignia>
 }

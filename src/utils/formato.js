@@ -19,3 +19,16 @@ export function formatearNumeroVenta(local, numero) {
 export function leerPesos(texto) {
   return parseInt(String(texto).replace(/\D/g, ''), 10) || 0
 }
+
+// contar(1, 'venta', 'ventas') → "1 venta"
+export function contar(cantidad, singular, plural) {
+  return `${cantidad} ${cantidad === 1 ? singular : plural}`
+}
+
+// { ventas: 2, cierres: 1 } → "2 ventas y 1 cierre"; nada pendiente → ""
+export function textoPorEnviar({ ventas, cierres }) {
+  const partes = []
+  if (ventas > 0) partes.push(contar(ventas, 'venta', 'ventas'))
+  if (cierres > 0) partes.push(contar(cierres, 'cierre', 'cierres'))
+  return partes.join(' y ')
+}

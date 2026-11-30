@@ -53,3 +53,21 @@ export function formatearHora(fecha) {
     hour12: true,
   }).format(fecha)
 }
+
+// "9:31 p. m."
+export function formatearHoraCorta(fecha) {
+  return new Intl.DateTimeFormat('es-CO', {
+    timeZone: ZONA,
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(fecha)
+}
+
+// Día "2026-11-24" → "martes, 24 de noviembre de 2026".
+// Se usa el mediodía de Colombia (17:00 UTC) para que la zona no lo cambie de día.
+export function formatearDiaLargo(dia) {
+  return new Intl.DateTimeFormat('es-CO', { timeZone: ZONA, dateStyle: 'full' }).format(
+    new Date(`${dia}T17:00:00Z`),
+  )
+}

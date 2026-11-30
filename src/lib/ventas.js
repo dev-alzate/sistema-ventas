@@ -1,3 +1,4 @@
+import { obtenerCierre } from './cierres'
 import { db } from './db'
 import { supabase } from './supabase'
 import { diaOperacion } from '../utils/fechas'
@@ -28,8 +29,12 @@ export function crearVenta({ local, vendedorId, items, efectivo }) {
 
 // Asigna el siguiente número del local y guarda la venta en el equipo como 'pendiente'.
 // La transacción evita que dos pestañas abiertas tomen el mismo número.
+// Si el día ya se cerró, lanza DiaCerradoError y no guarda nada.
+export class DiaCerradoError extends Error {}
+
 export async function guardarVenta(venta) {
-  return db.transaction('rw', db.ventas, db.contadores, async () => {
+  return db.transaction('rw', db.ventas, db.contadores, db.cierres, async () => {
+    if (await obtenerCierre(venta.local, venta.dia)) throw new DiaCerradoError('Caja cerrada')
     const contador = await db.contadores.get(venta.local)
     const numero = (contador?.ultimo ?? 0) + 1
     await db.contadores.put({ local: venta.local, ultimo: numero })

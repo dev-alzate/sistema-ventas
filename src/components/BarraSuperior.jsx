@@ -1,6 +1,7 @@
 import { useAuth } from '../hooks/useAuth'
 import { cerrarSesion } from '../lib/auth'
 import { contarPorEnviar } from '../lib/sincronizacion'
+import { textoPorEnviar } from '../utils/formato'
 import Boton from './Boton'
 
 // Barra común a todas las pantallas: marca, nombre del usuario y cerrar sesión.
@@ -9,14 +10,14 @@ export default function BarraSuperior({ children }) {
   const { perfil } = useAuth()
 
   async function alCerrarSesion() {
-    // Las ventas sin enviar no se pierden: quedan en el equipo y se envían
+    // Lo que falta por enviar no se pierde: queda en el equipo y se envía
     // cuando este mismo usuario vuelva a entrar con internet.
-    const pendientes = perfil ? await contarPorEnviar(perfil.id) : 0
+    const pendiente = perfil ? textoPorEnviar(await contarPorEnviar(perfil.id)) : ''
     if (
-      pendientes > 0 &&
+      pendiente &&
       !window.confirm(
-        `Hay ${pendientes} ${pendientes === 1 ? 'venta' : 'ventas'} sin enviar. ` +
-          'Quedarán guardadas en este equipo y se enviarán cuando vuelvas a entrar con internet. ¿Cerrar sesión?',
+        `Falta por enviar: ${pendiente}. Quedará en este equipo y se enviará cuando vuelvas a ` +
+          'entrar con internet. ¿Cerrar sesión?',
       )
     ) {
       return
