@@ -107,6 +107,20 @@ export const IconoDescargar = (p) => (
   </Icono>
 )
 
+export const IconoReloj = (p) => (
+  <Icono {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </Icono>
+)
+
+export const IconoAlerta = (p) => (
+  <Icono {...p}>
+    <path d="M12 3 2 20h20z" />
+    <path d="M12 10v4M12 17h.01" />
+  </Icono>
+)
+
 export const IconoCarrito = (p) => (
   <Icono {...p}>
     <circle cx="9" cy="20" r="1.5" />
