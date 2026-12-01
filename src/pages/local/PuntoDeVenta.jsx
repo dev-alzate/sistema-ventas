@@ -19,6 +19,7 @@ import { cerrarDiasAnteriores } from '../../lib/cierres'
 import { sincronizar } from '../../lib/sincronizacion'
 import { crearVenta, DiaCerradoError, guardarVenta } from '../../lib/ventas'
 import { formatearHoraCorta } from '../../utils/fechas'
+import { normalizarNombre } from '../../utils/nombres'
 
 // Punto de venta (docs/diseno/2-punto-de-venta.html): productos 65% / carrito 35%.
 export default function PuntoDeVenta() {
@@ -29,6 +30,7 @@ export default function PuntoDeVenta() {
   const porEnviar = useSincronizacion(perfil)
   const carrito = useCarrito()
   const [efectivo, setEfectivo] = useState(0)
+  const [vendedora, setVendedora] = useState('')
   const [ventaCobrada, setVentaCobrada] = useState(null)
   const [errorGuardar, setErrorGuardar] = useState('')
   const guardando = useRef(false) // evita registrar dos veces la misma venta con doble Enter o clic
@@ -36,6 +38,7 @@ export default function PuntoDeVenta() {
   function vaciar() {
     carrito.vaciar()
     setEfectivo(0)
+    setVendedora('') // cada venta empieza sin vendedora, para no asignarla a la equivocada
   }
 
   // useCallback: la vista del recibo escucha la tecla Escape con esta función
@@ -50,7 +53,13 @@ export default function PuntoDeVenta() {
       await cerrarDiasAnteriores(perfil)
       // 1. Se guarda en el equipo (funciona sin internet) y recibe su número
       const venta = await guardarVenta(
-        crearVenta({ local: perfil.local, vendedorId: perfil.id, items: carrito.items, efectivo }),
+        crearVenta({
+          local: perfil.local,
+          vendedorId: perfil.id,
+          vendedora: normalizarNombre(vendedora),
+          items: carrito.items,
+          efectivo,
+        }),
       )
       setVentaCobrada(venta)
       vaciar()
@@ -127,6 +136,8 @@ export default function PuntoDeVenta() {
             carrito={carrito}
             efectivo={efectivo}
             setEfectivo={setEfectivo}
+            vendedora={vendedora}
+            setVendedora={setVendedora}
             alVaciar={vaciar}
             alCobrar={cobrar}
           />

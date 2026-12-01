@@ -80,6 +80,12 @@ export default function VistaRecibo({ venta, alCerrar }) {
                 <span>Hora</span>
                 <span>{d.hora}</span>
               </div>
+              {d.vendedora && (
+                <div className="flex justify-between gap-4">
+                  <span>Atendió</span>
+                  <span className="min-w-0 text-right break-words">{d.vendedora}</span>
+                </div>
+              )}
             </div>
             {separador}
             <div className="flex flex-col gap-2">
