@@ -12,6 +12,7 @@ App web de punto de venta para registrar ventas en efectivo en dos locales. Inst
 ## Decisiones cerradas
 - Pago: **solo efectivo**. El carrito pide "efectivo recibido" y calcula el cambio.
 - **Sin control de inventario**: los productos siempre están disponibles.
+- **Vendedora por venta** (opcional): la cajera siempre escribe el nombre de quien atendió (sin sugerencias ni botones), para las bonificaciones. Se guarda en `ventas.vendedora` (texto; distinto de `vendedor_id`, que es el usuario de la caja), sale en el recibo y el admin la verá en el cuadre.
 - Recibo PDF en formato tirilla de 80mm, sin datos de empresa: n.º de venta, fecha y hora, local, productos (cantidad × precio), total, efectivo recibido y cambio. Más adelante se enviará a una impresora térmica.
 - **Funciona sin internet**: cada venta se guarda primero en el equipo (IndexedDB) y se sincroniza con Supabase cuando hay conexión.
 - **Cierre de caja con botón** (no automático por hora): sube las ventas pendientes, cierra el día de ese local y genera el resumen (número de ventas y total). Si no hay internet, el cierre queda pendiente y se envía al volver la conexión. Si al abrir la app hay un día anterior sin cerrar, se cierra automáticamente antes de vender.
@@ -106,6 +107,9 @@ Pantallas: Login · Punto de venta (productos 65% / carrito 35%, indicador de co
    - [x] Días anteriores sin cerrar: cierre automático al abrir, cada minuto y antes de cobrar (cubre la medianoche). Las ventas enviadas no se borran del equipo hasta que su día tenga cierre
    - [x] Pantalla `/local/cierre` según `docs/diseno/4-cierre-de-caja.html`; no permite cerrar un día sin ventas
    - [x] Probado por el usuario con local1
+   - [x] Vendedora por venta: `supabase/06_vendedora.sql`, `CampoVendedora` y `utils/nombres.js` (`normalizarNombre()` al guardar, `claveNombre()` para agrupar "Maria"/"María")
+   - [ ] Ejecutar `06_vendedora.sql` **antes** de usar la app y probar con un local
 8. [ ] Panel del admin: ventas, cuadre, exportar y borrar
+   - Incluir: vendedora en la tabla, el detalle y el Excel; filtro y total por vendedora (agrupar con `claveNombre()`); las ventas sin vendedora aparte
 9. [ ] Gestión de productos e importación de Excel
 10. [ ] PWA instalable, impresora térmica y publicación en Vercel
