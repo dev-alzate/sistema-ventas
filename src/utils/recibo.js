@@ -11,6 +11,7 @@ export function datosRecibo(venta) {
     numero: formatearNumeroVenta(venta.local, venta.numero),
     fecha: formatearFechaNumerica(fecha),
     hora: formatearHora24(fecha),
+    vendedora: venta.vendedora || '',
     items: venta.items.map((i) => ({
       id: i.id,
       nombre: i.nombre,
@@ -62,6 +63,12 @@ function dibujar(doc, d) {
   fila('Venta n.º', d.numero, true)
   fila('Fecha', d.fecha)
   fila('Hora', d.hora)
+  if (d.vendedora) {
+    // Un nombre largo se parte en varias líneas, alineado a la derecha
+    doc.setFont('courier', 'normal')
+    const lineas = doc.splitTextToSize(d.vendedora, DERECHA - MARGEN - 20)
+    lineas.forEach((linea, i) => fila(i === 0 ? 'Atendió' : '', linea))
+  }
   separador()
 
   for (const item of d.items) {

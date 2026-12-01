@@ -1,6 +1,7 @@
 import Boton from '../Boton'
 import Tarjeta from '../Tarjeta'
 import { IconoCarrito, IconoMas, IconoMenos, IconoPapelera } from '../Iconos'
+import CampoVendedora from './CampoVendedora'
 import { formatearMiles, formatearPesos, leerPesos } from '../../utils/formato'
 
 const BILLETES_RAPIDOS = [20000, 50000, 100000]
@@ -11,7 +12,16 @@ const estiloCantidad =
 
 // Carrito + cobro (derecha del punto de venta).
 // Presionar Enter en "Efectivo recibido" también cobra.
-export default function Carrito({ carrito, efectivo, setEfectivo, alVaciar, alCobrar, className = '' }) {
+export default function Carrito({
+  carrito,
+  efectivo,
+  setEfectivo,
+  vendedora,
+  setVendedora,
+  alVaciar,
+  alCobrar,
+  className = '',
+}) {
   const { items, total, unidades, sumar, restar, quitar } = carrito
   const falta = total > 0 && efectivo < total
   const puedeCobrar = total > 0 && efectivo >= total
@@ -79,6 +89,8 @@ export default function Carrito({ carrito, efectivo, setEfectivo, alVaciar, alCo
           <span className="text-[15px] font-bold tracking-[0.06em] text-texto-sec">TOTAL</span>
           <span className="text-[40px] font-extrabold tracking-tight tabular-nums">{formatearPesos(total)}</span>
         </div>
+
+        <CampoVendedora valor={vendedora} alCambiar={setVendedora} />
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="efectivo" className="text-sm font-semibold">

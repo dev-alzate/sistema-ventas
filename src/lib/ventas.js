@@ -5,13 +5,15 @@ import { diaOperacion } from '../utils/fechas'
 
 // Arma la venta con las mismas columnas de las tablas "ventas" y "venta_items".
 // Los UUID se generan aquí (en el navegador) para que la sincronización no duplique.
-export function crearVenta({ local, vendedorId, items, efectivo }) {
+// vendedorId: usuario de la caja. vendedora: nombre de quien atendió (opcional, para bonificaciones).
+export function crearVenta({ local, vendedorId, vendedora, items, efectivo }) {
   const ahora = new Date()
   const total = items.reduce((suma, i) => suma + i.precio * i.cantidad, 0)
   return {
     id: crypto.randomUUID(),
     local,
     vendedor_id: vendedorId,
+    vendedora: vendedora || null,
     dia: diaOperacion(ahora),
     creada_en: ahora.toISOString(),
     total,

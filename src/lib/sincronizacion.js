@@ -17,6 +17,8 @@ function filaVenta(v) {
     efectivo_recibido: v.efectivo_recibido,
     cambio: v.cambio,
     vendedor_id: v.vendedor_id,
+    // Solo si hay nombre: así las ventas sin vendedora se envían aunque falte ejecutar 06_vendedora.sql
+    ...(v.vendedora && { vendedora: v.vendedora }),
   }
 }
 
